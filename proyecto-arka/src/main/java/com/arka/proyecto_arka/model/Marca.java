@@ -1,4 +1,4 @@
-package com.arka.proyecto_arka.model;
+package com.arka.proyecto_arka.domain.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

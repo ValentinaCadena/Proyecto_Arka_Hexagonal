@@ -1,43 +1,21 @@
-package com.arka.proyecto_arka.model;
+package com.arka.proyecto_arka.domain.model;
 
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Entity
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-@Table(name = "productos")
+@Data // Lombok está bien, no acopla a un framework externo
 public class Producto {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
     private String nombre;
     private String descripcion;
     private Double precio;
     private Integer stockActual;
     private Integer stockMinimo;
-
     private LocalDateTime createAt;
     private LocalDateTime updateAt;
-
-    @ManyToOne
-    @JoinColumn(name = "marca_id")
-    private Marca marca;
-
-    @ManyToOne
-    @JoinColumn(name = "categoria_id")
-    private Categoria categoria;
-
-    @ManyToMany(mappedBy = "productos")
+    private Marca marca; // También será un objeto de dominio puro
+    private Categoria categoria; // También será un objeto de dominio puro
     private List<Pedido> pedidos;
-
-    @ManyToMany(mappedBy = "productos")
     private List<Carrito> carritos;
 }

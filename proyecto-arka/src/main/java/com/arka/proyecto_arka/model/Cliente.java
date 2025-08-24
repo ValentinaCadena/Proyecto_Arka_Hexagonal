@@ -1,4 +1,4 @@
-package com.arka.proyecto_arka.model;
+package com.arka.proyecto_arka.domain.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
